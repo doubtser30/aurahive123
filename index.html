@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURAHIVE – Curated Picks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C96A;--gold-dark:#9A7B2A;
+  --black:#0A0A0A;--black2:#111111;--black3:#1A1A1A;--black4:#222222;
+  --gray:#888;--gray2:#555;--gray3:#333;--white:#FAFAFA;
+  --font-display:'Cormorant Garamond',serif;--font-body:'Montserrat',sans-serif;
+}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:150;background:rgba(10,10,10,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 2rem;transition:top 0.2s}
+body.admin-mode nav{top:44px}
+.nav-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--font-display);font-size:1.9rem;font-weight:600;letter-spacing:0.18em;color:var(--gold);cursor:pointer}
+.logo span{color:var(--white);font-weight:300}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-link{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);cursor:pointer;transition:color 0.2s;padding:0.4rem 0;border-bottom:1px solid transparent}
+.nav-link:hover,.nav-link.active{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.btn-admin{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.55rem 1.2rem;border:1px solid rgba(201,168,76,0.5);color:var(--gold);background:transparent;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+.btn-admin:hover{background:var(--gold);color:var(--black)}
+
+/* ADMIN BAR */
+.admin-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:var(--black2);border-bottom:1px solid rgba(201,168,76,0.4);padding:0 2rem;height:44px;align-items:center}
+.admin-bar.show{display:flex}
+.admin-bar-inner{max-width:1300px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.admin-bar-text{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+.admin-bar-actions{display:flex;gap:0.8rem}
+.btn-sm{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 0.9rem;cursor:pointer;font-family:var(--font-body);border:1px solid;transition:all 0.2s;background:transparent}
+.btn-sm-gold{border-color:var(--gold);color:var(--gold)}
+.btn-sm-gold:hover{background:var(--gold);color:var(--black)}
+.btn-sm-danger{border-color:#E24B4A;color:#E24B4A}
+.btn-sm-danger:hover{background:#E24B4A;color:#fff}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:68px}
+body.admin-mode .hero{padding-top:calc(68px + 44px)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,0.08) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2}
+.hero-eyebrow{font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-title{font-family:var(--font-display);font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:1.05;color:var(--white);margin-bottom:0.5rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin:1.8rem 0 2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-gold{padding:0.9rem 2.5rem;background:var(--gold);color:var(--black);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;font-family:var(--font-body);font-weight:600;cursor:pointer;border:none;transition:all 0.2s}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{padding:0.9rem 2.5rem;background:transparent;color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;font-family:var(--font-body);border:1px solid var(--gold);cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:rgba(201,168,76,0.1)}
+
+/* SECTION */
+.section-div{display:flex;align-items:center;gap:1.5rem;margin-bottom:3rem}
+.div-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.4),transparent)}
+.div-text{font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.gender-section{padding:5rem 2rem 2rem}
+.gender-section .inner{max-width:1300px;margin:0 auto}
+.gender-tabs{display:flex;border-bottom:1px solid var(--gray3);margin-bottom:3.5rem}
+.gender-tab{font-family:var(--font-display);font-size:1.4rem;padding:0.8rem 2.5rem;cursor:pointer;color:var(--gray2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;letter-spacing:0.05em}
+.gender-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.gender-tab:hover:not(.active){color:var(--white)}
+
+/* CATEGORY BAR */
+.category-bar{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.cat-btn{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.45rem 1.1rem;border:1px solid var(--gray3);color:var(--gray);background:transparent;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+.cat-btn.active,.cat-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px}
+.product-card{background:var(--black2);position:relative;overflow:hidden;transition:transform 0.3s}
+.product-card:hover{transform:scale(1.01)}
+.product-card:hover .card-overlay{opacity:1}
+.card-img{width:100%;aspect-ratio:3/4;background:var(--black3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-img-placeholder{font-family:var(--font-display);font-size:3rem;color:rgba(201,168,76,0.15);font-style:italic;user-select:none}
+.card-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.card-overlay{position:absolute;inset:0;background:rgba(10,10,10,0.75);opacity:0;transition:opacity 0.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6rem;padding:1rem}
+.card-shop-btn{padding:0.6rem 1.5rem;background:var(--gold);color:var(--black);font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;font-family:var(--font-body);border:none;cursor:pointer;width:100%;max-width:200px;transition:background 0.2s}
+.card-shop-btn:hover{background:var(--gold-light)}
+.card-body{padding:1.1rem 1.2rem}
+.card-source{display:inline-block;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.25rem 0.6rem;background:rgba(201,168,76,0.12);color:var(--gold);margin-bottom:0.6rem}
+.combo-sources{display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.6rem}
+.card-title{font-family:var(--font-display);font-size:1.1rem;font-weight:400;color:var(--white);margin-bottom:0.35rem;line-height:1.3}
+.card-cat{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin-bottom:0.6rem}
+.card-price{font-size:0.9rem;color:var(--gold);font-weight:500}
+.combo-badge{font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.2rem 0.5rem;background:rgba(201,168,76,0.15);color:var(--gold);border:1px solid rgba(201,168,76,0.3);margin-bottom:0.5rem;display:inline-block}
+.card-delete{position:absolute;top:0.7rem;right:0.7rem;width:28px;height:28px;background:rgba(10,10,10,0.85);border:1px solid rgba(201,168,76,0.3);color:var(--gold);display:none;align-items:center;justify-content:center;cursor:pointer;font-size:0.75rem;z-index:10}
+.admin-mode .card-delete{display:flex}
+.empty-state{grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--gray2)}
+.empty-state h3{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:0.5rem;color:var(--gray)}
+.empty-state p{font-size:0.72rem;letter-spacing:0.1em;color:var(--gray2)}
+
+/* LOADING */
+.loading-state{grid-column:1/-1;text-align:center;padding:4rem;color:var(--gray)}
+.loader{width:32px;height:32px;border:2px solid var(--gray3);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* FOOTER */
+footer{background:var(--black2);border-top:1px solid var(--gray3);padding:3rem 2rem;text-align:center;margin-top:5rem}
+footer .logo-f{font-family:var(--font-display);font-size:1.5rem;color:var(--gold);letter-spacing:0.2em;margin-bottom:0.8rem}
+footer p{font-size:0.62rem;letter-spacing:0.15em;color:var(--gray2);text-transform:uppercase}
+
+/* MODALS */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:1000;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.modal-bg.show{display:flex}
+.modal{background:var(--black3);border:1px solid rgba(201,168,76,0.25);max-width:520px;width:100%;padding:2.5rem;position:relative;margin:auto;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--gray);cursor:pointer;font-size:1.2rem;line-height:1}
+.modal-title{font-family:var(--font-display);font-size:1.8rem;font-weight:300;color:var(--gold);margin-bottom:0.3rem}
+.modal-sub{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin-bottom:2rem}
+.form-group{margin-bottom:1.1rem}
+.form-label{display:block;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin-bottom:0.45rem}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--black4);border:1px solid var(--gray3);color:var(--white);padding:0.7rem 1rem;font-family:var(--font-body);font-size:0.82rem;outline:none;transition:border-color 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(201,168,76,0.5)}
+.form-select option{background:var(--black3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-error{font-size:0.65rem;color:#E24B4A;margin-top:0.6rem}
+.btn-full{width:100%;padding:0.9rem;background:var(--gold);color:var(--black);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;font-family:var(--font-body);border:none;cursor:pointer;transition:background 0.2s;margin-top:0.5rem}
+.btn-full:hover{background:var(--gold-light)}
+.btn-full:disabled{opacity:0.5;cursor:not-allowed}
+
+/* COMBO */
+.combo-toggle{display:flex;gap:0;margin-bottom:1.2rem;border:1px solid var(--gray3);overflow:hidden}
+.combo-toggle-btn{flex:1;padding:0.6rem;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;font-family:var(--font-body);border:none;background:transparent;color:var(--gray);cursor:pointer;transition:all 0.2s}
+.combo-toggle-btn.active{background:var(--gold);color:var(--black);font-weight:600}
+.combo-items{border:1px solid var(--gray3);padding:1rem;margin-bottom:1rem}
+.combo-item{padding:0.8rem;background:var(--black4);margin-bottom:0.6rem;position:relative}
+.combo-item:last-child{margin-bottom:0}
+.combo-item-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem}
+.combo-item-label{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)}
+.combo-item-remove{background:none;border:none;color:#E24B4A;cursor:pointer;font-size:0.75rem}
+.combo-item-fields{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+.combo-item-link{grid-column:1/-1}
+.add-combo-item-btn{width:100%;padding:0.5rem;background:transparent;border:1px dashed var(--gray3);color:var(--gray);font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;font-family:var(--font-body);cursor:pointer;transition:all 0.2s;margin-top:0.5rem}
+.add-combo-item-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* CAT TAGS */
+.cat-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.4rem}
+.cat-tag{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.7rem;background:var(--black4);border:1px solid var(--gray3);color:var(--gray);cursor:pointer;transition:all 0.2s}
+.cat-tag.sel{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.08)}
+
+/* IMAGE */
+.img-upload-area{border:1px dashed var(--gray3);padding:1.2rem;text-align:center;cursor:pointer;transition:border-color 0.2s;position:relative}
+.img-upload-area:hover{border-color:var(--gold)}
+.img-upload-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-upload-text{font-size:0.65rem;color:var(--gray);letter-spacing:0.1em}
+.img-preview{max-height:100px;max-width:100%;object-fit:contain;margin-top:0.5rem;display:none}
+
+/* MANAGE CATS */
+.cat-manage-list{list-style:none;margin-bottom:1rem;max-height:200px;overflow-y:auto}
+.cat-manage-item{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--gray3)}
+.cat-manage-name{font-size:0.8rem;color:var(--white)}
+.cat-manage-gender{font-size:0.6rem;color:var(--gray);margin-left:0.4rem}
+.cat-del-btn{background:none;border:none;color:#E24B4A;cursor:pointer;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase}
+.add-cat-row{display:flex;gap:0.5rem;align-items:center}
+.add-cat-row .form-input{flex:1;min-width:0}
+.add-cat-row .form-select{width:100px;flex-shrink:0}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--black3);border:1px solid rgba(201,168,76,0.4);padding:0.9rem 1.5rem;font-size:0.7rem;letter-spacing:0.1em;color:var(--gold);z-index:3000;transform:translateY(20px);opacity:0;transition:all 0.3s;pointer-events:none;max-width:280px}
+.toast.show{transform:translateY(0);opacity:1}
+.scroll-top{position:fixed;bottom:2rem;left:2rem;width:40px;height:40px;border:1px solid rgba(201,168,76,0.3);background:var(--black3);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;opacity:0;transition:opacity 0.3s;z-index:90}
+.scroll-top.show{opacity:1}
+
+@media(max-width:600px){
+  .nav-links{display:none}
+  .form-row,.combo-item-fields{grid-template-columns:1fr}
+  .combo-item-link{grid-column:1}
+  .hero-title{font-size:2.8rem}
+  .gender-tab{padding:0.6rem 1.2rem;font-size:1.1rem}
+  .admin-bar-text{display:none}
+  .add-cat-row{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- ADMIN BAR -->
+<div class="admin-bar" id="adminBar">
+  <div class="admin-bar-inner">
+    <span class="admin-bar-text">✦ Admin Mode — edwinbinoy504@gmail.com</span>
+    <div class="admin-bar-actions">
+      <button class="btn-sm btn-sm-gold" onclick="openAddProduct()">+ Add Product</button>
+      <button class="btn-sm btn-sm-gold" onclick="openManageCategories()">Categories</button>
+      <button class="btn-sm btn-sm-danger" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">AURA<span>HIVE</span></div>
+    <div class="nav-links">
+      <span class="nav-link active" id="nl-all" onclick="filterGender('all')">All</span>
+      <span class="nav-link" id="nl-women" onclick="filterGender('women')">Women</span>
+      <span class="nav-link" id="nl-men" onclick="filterGender('men')">Men</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn-admin" id="adminBtn" onclick="openLogin()">Admin</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Curated Affiliate Picks</div>
+    <h1 class="hero-title">Elevate Your<br><em>Aesthetic</em></h1>
+    <p class="hero-sub">Hand-picked finds from the world's best stores</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="scrollToProducts('women')">Shop Women</button>
+      <button class="btn-outline" onclick="scrollToProducts('men')">Shop Men</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="gender-section" id="productsSection">
+  <div class="inner">
+    <div class="section-div">
+      <div class="div-line"></div>
+      <div class="div-text">✦ Featured Picks ✦</div>
+      <div class="div-line"></div>
+    </div>
+    <div class="gender-tabs">
+      <div class="gender-tab active" onclick="filterGender('all')" id="tab-all">All Picks</div>
+      <div class="gender-tab" onclick="filterGender('women')" id="tab-women">Women</div>
+      <div class="gender-tab" onclick="filterGender('men')" id="tab-men">Men</div>
+    </div>
+    <div class="category-bar" id="categoryBar"></div>
+    <div class="product-grid" id="productGrid">
+      <div class="loading-state"><div class="loader"></div><p style="font-size:0.7rem;letter-spacing:0.1em;color:var(--gray)">Loading picks...</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-f">AURAHIVE</div>
+  <p>Curated affiliate picks · All links redirect to original stores</p>
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- LOGIN MODAL -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-title">Admin Access</div>
+    <div class="modal-sub">Authorised personnel only</div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" id="loginEmail" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="form-error" id="loginError"></div>
+    <button class="btn-full" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-bg" id="addModal">
+  <div class="modal" style="max-width:560px">
+    <button class="modal-close" onclick="closeModal('addModal')">✕</button>
+    <div class="modal-title" id="addModalTitle">Add Product</div>
+    <div class="modal-sub">Publishes live for all visitors</div>
+
+    <!-- SINGLE / COMBO TOGGLE -->
+    <div class="combo-toggle">
+      <button class="combo-toggle-btn active" id="toggleSingle" onclick="setMode('single')">Single Product</button>
+      <button class="combo-toggle-btn" id="toggleCombo" onclick="setMode('combo')">Combo Look</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <input class="form-input" id="pName" placeholder="e.g. Summer Beach Look">
+    </div>
+
+    <!-- SINGLE MODE -->
+    <div id="singleFields">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Price</label>
+          <input class="form-input" id="pPrice" placeholder="₹1,499">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Store</label>
+          <select class="form-select" id="pSource">
+            <option>Myntra</option><option>Amazon</option><option>Flipkart</option>
+            <option>Nykaa</option><option>Ajio</option><option>Meesho</option>
+            <option>Zara</option><option>H&M</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Affiliate Link</label>
+        <input class="form-input" id="pLink" placeholder="https://...">
+      </div>
+    </div>
+
+    <!-- COMBO MODE -->
+    <div id="comboFields" style="display:none">
+      <div class="combo-items" id="comboItemsContainer"></div>
+      <button class="add-combo-item-btn" onclick="addComboItem()">+ Add Another Item</button>
+    </div>
+
+    <div class="form-group" style="margin-top:1rem">
+      <label class="form-label">Section</label>
+      <div style="display:flex;gap:1.5rem;margin-top:0.4rem">
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.75rem;color:var(--white)"><input type="radio" name="pGender" value="women" checked style="accent-color:var(--gold)"> Women</label>
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.75rem;color:var(--white)"><input type="radio" name="pGender" value="men" style="accent-color:var(--gold)"> Men</label>
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.75rem;color:var(--white)"><input type="radio" name="pGender" value="all" style="accent-color:var(--gold)"> Both</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <div class="cat-tags" id="catTagsContainer"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Product Image</label>
+      <div class="img-upload-area">
+        <input type="file" accept="image/*" onchange="handleImageUpload(event)">
+        <div class="img-upload-text">Click or drag image here</div>
+        <img class="img-preview" id="imgPreview" alt="preview">
+      </div>
+      <div style="margin-top:0.5rem">
+        <label class="form-label">Or image URL</label>
+        <input class="form-input" id="pImageUrl" placeholder="https://..." oninput="previewFromUrl(this.value)">
+      </div>
+    </div>
+
+    <div class="form-error" id="addError"></div>
+    <button class="btn-full" id="saveBtn" onclick="saveProduct()">Publish Product</button>
+  </div>
+</div>
+
+<!-- MANAGE CATEGORIES MODAL -->
+<div class="modal-bg" id="catModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('catModal')">✕</button>
+    <div class="modal-title">Categories</div>
+    <div class="modal-sub">Manage product categories</div>
+    <ul class="cat-manage-list" id="catManageList"></ul>
+    <div class="add-cat-row">
+      <input class="form-input" id="newCatName" placeholder="Category name" onkeydown="if(event.key==='Enter')addCategory()">
+      <select class="form-select" id="newCatGender">
+        <option value="all">All</option>
+        <option value="women">Women</option>
+        <option value="men">Men</option>
+      </select>
+      <button class="btn-sm btn-sm-gold" onclick="addCategory()">Add</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = 'https://hzrexzddwhxvmkwbkway.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6cmV4emRkd2h4dm1rd2Jrd2F5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NzM2ODksImV4cCI6MjA5ODE0OTY4OX0.UxpKxcHTL0-BxiS3G0OXM-5Efq8DDaGUpfdLZ4PpfWU';
+const ADMIN_EMAIL = 'edwinbinoy504@gmail.com';
+const ADMIN_PASS  = 'aurahive2024';
+
+const api = (path, opts={}) => fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+  headers: {'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+    'Content-Type': 'application/json', 'Prefer': 'return=representation', ...(opts.headers||{})},
+  ...opts
+});
+
+let state = {
+  isAdmin: false, activeGender: 'all', activeCategory: 'all',
+  categories: [], products: [], productMode: 'single',
+  selectedCatId: null, uploadedImageData: null, comboItems: [],
+};
+
+// ── TOAST ──
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── MODALS ──
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openLogin(){if(state.isAdmin){toast('Already signed in');return}document.getElementById('loginModal').classList.add('show')}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+
+// ── AUTH ──
+function doLogin(){
+  const em=document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pw=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  if(em!==ADMIN_EMAIL){err.textContent='Access denied.';return}
+  if(pw!==ADMIN_PASS){err.textContent='Incorrect password.';return}
+  state.isAdmin=true;
+  document.body.classList.add('admin-mode');
+  document.getElementById('adminBar').classList.add('show');
+  document.getElementById('adminBtn').textContent='Dashboard';
+  document.getElementById('adminBtn').onclick=()=>{};
+  closeModal('loginModal');
+  renderGrid();
+  toast('Welcome back, Edwin ✦');
+}
+function logout(){
+  state.isAdmin=false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('adminBar').classList.remove('show');
+  document.getElementById('adminBtn').textContent='Admin';
+  document.getElementById('adminBtn').onclick=openLogin;
+  renderGrid();
+  toast('Signed out');
+}
+
+// ── SUPABASE FETCH ──
+async function loadCategories(){
+  try{
+    const r=await api('categories?order=name');
+    state.categories=await r.json();
+    renderCategoryBar();
+  }catch(e){console.error(e)}
+}
+async function loadProducts(){
+  try{
+    const r=await api('products?order=created_at.desc');
+    state.products=await r.json();
+    renderGrid();
+  }catch(e){
+    console.error(e);
+    document.getElementById('productGrid').innerHTML=`<div class="empty-state"><h3>Connection error</h3><p>Could not load products</p></div>`;
+  }
+}
+
+// ── GENDER FILTER ──
+function filterGender(g){
+  state.activeGender=g; state.activeCategory='all';
+  ['all','women','men'].forEach(x=>{
+    document.getElementById('tab-'+x)?.classList.toggle('active',x===g);
+    document.getElementById('nl-'+x)?.classList.toggle('active',x===g);
+  });
+  renderCategoryBar(); renderGrid();
+}
+
+// ── CATEGORY BAR ──
+function renderCategoryBar(){
+  const g=state.activeGender;
+  const cats=state.categories.filter(c=>g==='all'||c.gender===g||c.gender==='all');
+  document.getElementById('categoryBar').innerHTML=
+    `<button class="cat-btn ${state.activeCategory==='all'?'active':''}" onclick="filterCat('all')">All</button>`
+    +cats.map(c=>`<button class="cat-btn ${state.activeCategory===c.id?'active':''}" onclick="filterCat('${c.id}')">${esc(c.name)}</button>`).join('');
+}
+function filterCat(id){state.activeCategory=id;renderCategoryBar();renderGrid()}
+
+// ── GRID ──
+function renderGrid(){
+  const grid=document.getElementById('productGrid');
+  let products=state.products;
+  if(state.activeGender!=='all') products=products.filter(p=>p.gender===state.activeGender||p.gender==='all');
+  if(state.activeCategory!=='all') products=products.filter(p=>p.category_id===state.activeCategory);
+  if(!products.length){
+    grid.innerHTML=`<div class="empty-state"><h3>No products yet</h3><p>${state.isAdmin?'Click "+ Add Product" above to publish your first pick':'Check back soon for curated picks'}</p></div>`;
+    return;
+  }
+  grid.innerHTML=products.map(p=>productCard(p)).join('');
+}
+
+function productCard(p){
+  const cat=state.categories.find(c=>c.id===p.category_id);
+  const items=Array.isArray(p.items)?p.items:[];
+  const isCombo=items.length>1;
+  const imgHtml=p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:'';
+
+  let overlayBtns='';
+  if(isCombo){
+    overlayBtns=items.map(it=>`<button class="card-shop-btn" onclick="event.stopPropagation();window.open('${esc(it.link)}','_blank')">${esc(it.name||it.source)} ↗</button>`).join('');
+  } else {
+    const link=items[0]?.link||'';
+    overlayBtns=`<button class="card-shop-btn" onclick="event.stopPropagation();window.open('${esc(link)}','_blank')">Shop Now ↗</button>`;
+  }
+
+  let sourceBadges='';
+  if(isCombo){
+    sourceBadges=`<div class="combo-sources">${items.map(it=>`<span class="card-source">${esc(it.source)}</span>`).join('')}</div>`;
+  } else {
+    sourceBadges=`<span class="card-source">${esc(items[0]?.source||'')}</span>`;
+  }
+
+  return `<div class="product-card">
+    <button class="card-delete" onclick="deleteProduct('${p.id}',event)">✕</button>
+    <div class="card-img">
+      ${imgHtml}
+      <div class="card-img-placeholder" style="${p.image?'display:none':''}">  ${(p.name||'A')[0]}</div>
+      <div class="card-overlay">${overlayBtns}</div>
+    </div>
+    <div class="card-body">
+      ${isCombo?'<span class="combo-badge">✦ Combo Look</span><br>':''}
+      ${sourceBadges}
+      <div class="card-title">${esc(p.name)}</div>
+      ${cat?`<div class="card-cat">${esc(cat.name)}</div>`:''}
+      ${p.price?`<div class="card-price">${esc(p.price)}</div>`:''}
+    </div>
+  </div>`;
+}
+
+async function deleteProduct(id,e){
+  e.stopPropagation();
+  if(!confirm('Remove this product?'))return;
+  await api(`products?id=eq.${id}`,{method:'DELETE'});
+  state.products=state.products.filter(p=>p.id!==id);
+  renderGrid(); toast('Product removed');
+}
+
+// ── ADD PRODUCT ──
+function openAddProduct(){
+  state.selectedCatId=null; state.uploadedImageData=null; state.comboItems=[];
+  document.getElementById('addModalTitle').textContent='Add Product';
+  document.getElementById('pName').value='';
+  document.getElementById('pPrice').value='';
+  document.getElementById('pLink').value='';
+  document.getElementById('pImageUrl').value='';
+  document.getElementById('imgPreview').style.display='none';
+  document.getElementById('addError').textContent='';
+  document.getElementById('gWomen')||document.querySelector('input[name="pGender"]');
+  document.querySelector('input[name="pGender"][value="women"]').checked=true;
+  setMode('single');
+  renderCatTags();
+  document.getElementById('addModal').classList.add('show');
+}
+
+function setMode(mode){
+  state.productMode=mode;
+  document.getElementById('toggleSingle').classList.toggle('active',mode==='single');
+  document.getElementById('toggleCombo').classList.toggle('active',mode==='combo');
+  document.getElementById('singleFields').style.display=mode==='single'?'block':'none';
+  document.getElementById('comboFields').style.display=mode==='combo'?'block':'none';
+  if(mode==='combo'&&state.comboItems.length===0){state.comboItems=[{name:'',source:'Myntra',link:''},{name:'',source:'Amazon',link:''}];renderComboItems();}
+}
+
+const STORES=['Myntra','Amazon','Flipkart','Nykaa','Ajio','Meesho','Zara','H&M','Other'];
+function storeOpts(sel='Myntra'){return STORES.map(s=>`<option ${s===sel?'selected':''}>${s}</option>`).join('')}
+
+function renderComboItems(){
+  document.getElementById('comboItemsContainer').innerHTML=state.comboItems.map((it,i)=>`
+    <div class="combo-item">
+      <div class="combo-item-header">
+        <span class="combo-item-label">Item ${i+1}</span>
+        ${i>1?`<button class="combo-item-remove" onclick="removeComboItem(${i})">✕ Remove</button>`:''}
+      </div>
+      <div class="combo-item-fields">
+        <div><label class="form-label">Item name</label><input class="form-input" placeholder="e.g. Floral Dress" value="${esc(it.name)}" oninput="state.comboItems[${i}].name=this.value"></div>
+        <div><label class="form-label">Store</label><select class="form-select" onchange="state.comboItems[${i}].source=this.value">${storeOpts(it.source)}</select></div>
+        <div class="combo-item-link"><label class="form-label">Affiliate link</label><input class="form-input" placeholder="https://..." value="${esc(it.link)}" oninput="state.comboItems[${i}].link=this.value"></div>
+      </div>
+    </div>`).join('');
+}
+function addComboItem(){
+  if(state.comboItems.length>=5){toast('Max 5 items per combo');return}
+  state.comboItems.push({name:'',source:'Myntra',link:''});
+  renderComboItems();
+}
+function removeComboItem(i){state.comboItems.splice(i,1);renderComboItems()}
+
+function renderCatTags(){
+  const g=document.querySelector('input[name="pGender"]:checked')?.value||'all';
+  const cats=state.categories.filter(c=>g==='all'||c.gender===g||c.gender==='all');
+  document.getElementById('catTagsContainer').innerHTML=cats.map(c=>`<span class="cat-tag ${state.selectedCatId===c.id?'sel':''}" onclick="selectCatTag('${c.id}')">${esc(c.name)}</span>`).join('');
+}
+document.querySelectorAll('input[name="pGender"]').forEach(r=>r.addEventListener('change',renderCatTags));
+function selectCatTag(id){state.selectedCatId=id;renderCatTags()}
+
+function handleImageUpload(e){
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    state.uploadedImageData=ev.target.result;
+    const prev=document.getElementById('imgPreview');
+    prev.src=ev.target.result; prev.style.display='block';
+    document.getElementById('pImageUrl').value='';
+  };
+  reader.readAsDataURL(file);
+}
+function previewFromUrl(url){
+  if(!url)return; state.uploadedImageData=null;
+  const prev=document.getElementById('imgPreview'); prev.src=url; prev.style.display='block';
+}
+
+async function saveProduct(){
+  const name=document.getElementById('pName').value.trim();
+  const gender=document.querySelector('input[name="pGender"]:checked')?.value||'women';
+  const imageUrl=document.getElementById('pImageUrl').value.trim();
+  const image=state.uploadedImageData||imageUrl||'';
+  const err=document.getElementById('addError');
+  const btn=document.getElementById('saveBtn');
+
+  if(!name){err.textContent='Title is required.';return}
+
+  let items=[];
+  if(state.productMode==='single'){
+    const link=document.getElementById('pLink').value.trim();
+    const price=document.getElementById('pPrice').value.trim();
+    const source=document.getElementById('pSource').value;
+    if(!link){err.textContent='Affiliate link is required.';return}
+    if(!link.startsWith('http')){err.textContent='Link must start with http://';return}
+    items=[{name,source,link,price}];
+  } else {
+    if(state.comboItems.some(it=>!it.link)){err.textContent='All combo items need a link.';return}
+    if(state.comboItems.some(it=>it.link&&!it.link.startsWith('http'))){err.textContent='All links must start with http://';return}
+    items=state.comboItems;
+  }
+
+  err.textContent=''; btn.disabled=true; btn.textContent='Publishing...';
+
+  const price=state.productMode==='single'?document.getElementById('pPrice').value.trim():'';
+  const payload={name,gender,category_id:state.selectedCatId||null,image,items,price};
+
+  try{
+    const r=await api('products',{method:'POST',body:JSON.stringify(payload)});
+    const data=await r.json();
+    state.products.unshift(Array.isArray(data)?data[0]:data);
+    renderGrid(); closeModal('addModal'); toast('Product published ✦');
+  }catch(e){
+    err.textContent='Failed to save. Try again.';
+    console.error(e);
+  }
+  btn.disabled=false; btn.textContent='Publish Product';
+}
+
+// ── CATEGORIES ──
+async function openManageCategories(){
+  renderCatManageList();
+  document.getElementById('catModal').classList.add('show');
+}
+function renderCatManageList(){
+  document.getElementById('catManageList').innerHTML=state.categories.map(c=>`
+    <li class="cat-manage-item">
+      <span class="cat-manage-name">${esc(c.name)}<span class="cat-manage-gender">[${c.gender}]</span></span>
+      <button class="cat-del-btn" onclick="deleteCat('${c.id}')">Remove</button>
+    </li>`).join('');
+}
+async function addCategory(){
+  const name=document.getElementById('newCatName').value.trim();
+  const gender=document.getElementById('newCatGender').value;
+  if(!name){toast('Enter a name');return}
+  if(state.categories.find(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Already exists');return}
+  const r=await api('categories',{method:'POST',body:JSON.stringify({name,gender})});
+  const data=await r.json();
+  state.categories.push(Array.isArray(data)?data[0]:data);
+  document.getElementById('newCatName').value='';
+  renderCatManageList(); renderCategoryBar(); toast('Category added');
+}
+async function deleteCat(id){
+  await api(`categories?id=eq.${id}`,{method:'DELETE'});
+  state.categories=state.categories.filter(c=>c.id!==id);
+  renderCatManageList(); renderCategoryBar(); renderGrid(); toast('Category removed');
+}
+
+// ── UTILS ──
+function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+function scrollToProducts(g){if(g)filterGender(g);document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})}
+window.addEventListener('scroll',()=>document.getElementById('scrollTopBtn').classList.toggle('show',window.scrollY>400));
+
+// ── INIT ──
+loadCategories();
+loadProducts();
+</script>
+</body>
+</html>
